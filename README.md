@@ -5,10 +5,6 @@ the family again by scanning that face, shows their children, and records
 vaccine doses. It is a demo only and is not connected to e-Tracker or any
 government system.
 
-## AI help
-
-The code in this demo was written with the help of an AI assistant (Claude).
-Changes made by the student: (list your own changes here)
 
 ## How it works
 
