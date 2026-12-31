@@ -1,0 +1,91 @@
+/* TikaTrack demo - looks. Change the colours here. */
+@font-face{font-family:"Hind Siliguri";font-weight:500;src:url(fonts/hind-siliguri-bengali-500-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+20B9}
+@font-face{font-family:"Hind Siliguri";font-weight:500;src:url(fonts/hind-siliguri-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+2190-2193}
+@font-face{font-family:"Hind Siliguri";font-weight:700;src:url(fonts/hind-siliguri-bengali-700-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+20B9}
+@font-face{font-family:"Hind Siliguri";font-weight:700;src:url(fonts/hind-siliguri-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+2190-2193}
+
+:root{
+  --main:#0b57d0;      /* the blue of the header and buttons */
+  --main-dark:#083f9a;
+  --accent:#ff6b4a;    /* the scan button */
+  --soft:#e3edff;      /* pale panels */
+  --ink:#10182b;
+  --quiet:#4b5568;
+  --line:#c9d5ea;
+  --bad:#b3261e;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:#fff;color:var(--ink);font:500 17px/1.5 "Hind Siliguri",system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font-size:30px;line-height:1.12;font-weight:700}
+h2{font-size:21px;line-height:1.25;font-weight:700}
+h3{font-size:18px;line-height:1.3;font-weight:700}
+a{color:var(--main)}
+main{flex:1;width:100%;max-width:640px;margin:0 auto}
+.pad{padding:20px 16px 28px;display:grid;gap:18px}
+.quiet{color:var(--quiet);font-size:15px}
+.bad{color:var(--bad);font-size:15px}
+.bad:empty{display:none}
+
+header{background:var(--main);color:#fff;display:flex;align-items:center;gap:8px;padding:6px 10px;min-height:56px}
+#brand{color:#fff;text-decoration:none;font-weight:700;font-size:20px;flex:1;padding:8px 6px}
+.iconbtn{min-width:44px;min-height:44px;background:none;border:0;color:#fff;font:inherit;font-size:22px;padding:0;display:grid;place-items:center;text-decoration:none;border-radius:10px}
+.iconbtn.wide{font-size:16px;padding:0 12px;border:1.5px solid #ffffff80}
+footer{background:var(--ink);color:#dbe3f3;font-size:14px;padding:14px 16px;text-align:center}
+#loadbar{background:var(--main-dark);color:#fff;font-size:14px;padding:7px 16px 10px;position:relative}
+#loadbar.err{background:var(--bad)}
+#loadfill{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--accent)}
+
+button,.btn{font:inherit;font-weight:700;min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid var(--main);background:#fff;color:var(--main);cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.primary{background:var(--main);color:#fff}
+.scan{background:var(--accent);border-color:var(--accent);color:#2a0b02}
+.danger{border-color:var(--bad);color:var(--bad)}
+.danger.fill{background:var(--bad);color:#fff}
+.big{min-height:64px;font-size:20px}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 130px}
+
+.hero{background:var(--main);color:#fff;padding:0 16px 26px;display:grid;gap:14px}
+.hero svg{width:100%;max-height:36vh;display:block}
+.hero p{color:#e3edff}
+
+label{display:grid;gap:5px;font-weight:700;font-size:16px}
+input,select{font:500 17px/1.3 "Hind Siliguri",system-ui,sans-serif;width:100%;min-height:50px;padding:10px 12px;border:1.5px solid #7f8ba3;border-radius:12px;background:#fff;color:var(--ink)}
+label.check{display:flex;gap:12px;align-items:flex-start;font-weight:500;padding:6px 0}
+label.check input{width:26px;min-height:26px;height:26px;flex:none;margin:0;accent-color:var(--main)}
+.panel{background:var(--soft);border-radius:18px;padding:16px;display:grid;gap:14px}
+.ok{font-weight:700;color:#0a5b2f}
+
+.list{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.item{justify-content:space-between;text-align:left;width:100%;color:var(--ink);border-color:var(--line);gap:12px;min-height:64px}
+.item small{display:block;font-weight:500;font-size:15px;color:var(--quiet)}
+.item b:last-child{color:var(--main);flex:none}
+.dose .state{flex:none;font-size:15px;font-weight:700;text-align:right;max-width:46%}
+.dose.given{background:var(--main);border-color:var(--main);color:#fff}.dose.given small,.dose.given .state{color:#fff}
+.dose.due{border-color:var(--accent)}.dose.due .state{color:#a53014}
+.age{margin-top:8px}
+details summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--main)}
+details p,details li{font-size:16px}details ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:14px;width:100%}td,th{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+
+dialog{border:0;border-radius:20px;padding:20px;width:min(440px,calc(100vw - 28px));color:var(--ink);background:#fff}
+dialog::backdrop{background:#0b1833b3}
+dialog form{display:grid;gap:16px}
+
+#cam{position:fixed;inset:0;z-index:5;background:#000;color:#fff;display:flex;flex-direction:column}
+.stage{flex:1;position:relative;overflow:hidden}
+#video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#video.front{transform:scaleX(-1)}
+.oval{position:absolute;left:50%;top:50%;width:min(62vw,300px);aspect-ratio:3/4;transform:translate(-50%,-50%);border:4px solid #fff;border-radius:50%;box-shadow:0 0 0 999px #00000059}
+.oval.good{border-color:#54e08a}
+.campanel{background:var(--ink);padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+#camhint{font-size:19px;min-height:2.8em;font-weight:700;line-height:1.4}
+#camdots{display:flex;gap:8px}#camdots span{flex:1;font-size:13px;line-height:1.5;text-align:center}#camdots i{display:block;height:14px;border-radius:7px;background:#ffffff40;overflow:hidden}#camdots b{display:block;height:100%;width:0;background:#ffd166}#camdots i.on b{background:#54e08a}
+/* The dot that follows the head, above the three bars */
+#camturn{position:relative;height:16px;margin-bottom:-4px}#camturn i{position:absolute;left:50%;top:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff}
+#camturn[hidden],#camskip[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){#loadfill{transition:width .2s}}

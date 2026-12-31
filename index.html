@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TikaTrack demo</title>
+<meta name="claude:search" content="A phone demo of TikaTrack. A tester registers a family with a parent's face, finds the family again by scanning that face, picks a child and logs vaccine doses. Bright blue and white mobile app with large buttons; face matching runs on the phone.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b57d0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <button id="back" class="iconbtn" aria-label="Back" hidden>&#8592;</button>
+  <a id="brand" href="#home">TikaTrack</a>
+  <a id="more" class="iconbtn wide" href="#records">Records</a>
+</header>
+<div id="loadbar" role="status"><span id="loadtext">Getting the face scanner ready…</span><i id="loadfill"></i></div>
+<main id="view">
+  <p class="pad">Opening TikaTrack…</p>
+</main>
+<footer>Demo only. Not connected to e-Tracker or any government system. Test it only with people who agree.</footer>
+
+<!-- The camera screen. app.js shows and hides it. -->
+<section id="cam" hidden aria-label="Face scan">
+  <div class="stage"><video id="video" playsinline muted autoplay></video><div class="oval"></div></div>
+  <div class="campanel">
+    <h2 id="camtitle"></h2>
+    <p id="camhint" aria-live="polite"></p>
+    <div id="camturn" aria-hidden="true"><i id="campointer"></i></div>
+    <div id="camdots"></div>
+    <button id="camskip" hidden>Can't turn? Save the front only</button>
+    <div class="row"><button id="camflip">Switch camera</button><button id="camstop">Cancel</button></div>
+  </div>
+</section>
+<dialog id="dlg"></dialog>
+
+<script src="face-api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
