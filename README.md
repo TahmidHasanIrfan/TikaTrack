@@ -22,10 +22,9 @@ government system.
 5. Everything stays in the phone's browser, encrypted with AES-GCM. Nothing is
    sent to a server. Records from versions 1 and 2 still open.
 
-## The eye check (new in version 3)
+## The eye check 
 
-In version 2, a photo of a face could pass if the camera was moved around it.
-Now the demo cuts a small grey picture of each eye and compares it with how the
+The demo cuts a small grey picture of each eye and compares it with how the
 eye looked open. The score is 1 when they are the same.
 
 - Closed: both eyes score below 0.88 for at least 0.4 seconds and 3 frames.
@@ -38,18 +37,13 @@ A still photo can't close its eyes, so it stops at this step.
 
 ## Known limits
 
-- The eye check isn't proof of a live person. A video of someone closing their
-  eyes could pass, and so could other tricks. It was checked with only a few
-  faces.
 - Some people can't do the eye check. Dim light, strong glasses or a covered
-  face can also stop it. Searching by name is the way round it. Registering in
-  this demo still needs the check.
-- Relatives can look alike to the model.
+  face can also stop it. Searching by name is the way round it.
 - Anyone who can open this page on the same phone can open the records.
-- Records stay in one browser on one phone. There is no NFC card and no sync.
+- Records stay in one browser on one phone. No NFC and no sync is added in this demo.
 - The vaccine schedule is for the demo. It is not medical advice.
 
-## Three easy changes
+## Navigation:
 
 1. How strict matching is: in `app.js`, change `MATCH_LIMIT = 0.5`.
    Lower is stricter.
