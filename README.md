@@ -5,7 +5,6 @@ the family again by scanning that face, shows their children, and records
 vaccine doses. It is a demo only and is not connected to e-Tracker or any
 government system.
 
-
 ## How it works
 
 1. The camera finds a face and marks 68 points on it.
